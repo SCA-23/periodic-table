@@ -1,7 +1,10 @@
 #!/bin/bash
 PSQL="psql --username=freecodecamp --dbname=periodic_table -t --no-align --tuples-only -c"
 
-# echo "Please provide an element as an argument."
+if [[ -z $1 ]]
+then
+  echo "Please provide an element as an argument."
+fi
 
 # Si el argumento es un número
 if [[ $1 =~ ^[0-9]+$ ]]
@@ -32,7 +35,7 @@ then
 # Si el argumento es un nombre
 elif [[ $1 =~ ^[A-Z][a-z]+$ ]]
 then
-  INFO=$($PSQL "SELECT symbol, atomic_number, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements INNER JOIN properties USING (atomic_number) INNER JOIN types USING (type_id) WHERE symbol='$1'")
+  INFO=$($PSQL "SELECT symbol, atomic_number, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements INNER JOIN properties USING (atomic_number) INNER JOIN types USING (type_id) WHERE name='$1'")
   if [[ -z $INFO ]]
   then
     echo "I could not find that element in the database."
