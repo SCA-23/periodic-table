@@ -30,8 +30,17 @@ then
     done
   fi
 # Si el argumento es un nombre
-elif [[]]
+elif [[ $1 =~ ^[A-Z][a-z]+$ ]]
 then
-
+  INFO=$($PSQL "SELECT symbol, atomic_number, type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements INNER JOIN properties USING (atomic_number) INNER JOIN types USING (type_id) WHERE symbol='$1'")
+  if [[ -z $INFO ]]
+  then
+    echo "I could not find that element in the database."
+  else
+    echo $INFO | while IFS="|" read SYMBOL NUMBER TYPE MASS MELT BOIL
+    do
+      echo "The element with atomic number $NUMBER is $1 ($SYMBOL). It's a $TYPE, with a mass of $MASS amu. $1 has a melting point of $MELT celsius and a boiling point of $BOIL celsius."
+    done
+  fi
 fi
 
